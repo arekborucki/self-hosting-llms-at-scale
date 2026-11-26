@@ -9,7 +9,7 @@ The card completes about 0.10 requests per second at this shape.
 """
 import subprocess
 
-for rate, n in [("0.05", 20), ("0.25", 30), ("0.5", 40), ("1", 60)]:
+for rate, n in [("0.05", "20"), ("0.25", "30"), ("0.5", "40"), ("1", "60")]:
     print(f"=== rate {rate} req/s ===", flush=True)
     subprocess.run([
         "vllm", "bench", "serve",
@@ -17,7 +17,7 @@ for rate, n in [("0.05", 20), ("0.25", 30), ("0.5", 40), ("1", 60)]:
         "--dataset-name", "random",
         "--random-input-len", "4000",
         "--random-output-len", "150",
-        "--num-prompts", str(n),
+        "--num-prompts", n,
         "--request-rate", rate,
         "--temperature", "0",
         "--metric-percentiles", "50,95",

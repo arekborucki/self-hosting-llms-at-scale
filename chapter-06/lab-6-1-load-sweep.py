@@ -23,7 +23,7 @@ Run a warm-up first and discard it:
 import subprocess
 
 MODEL = "Qwen/Qwen3-4B"
-LEVELS = [("0.5", 40), ("1", 80), ("2", 120), ("4", 160)]
+LEVELS = [("0.5", "40"), ("1", "80"), ("2", "120"), ("4", "160")]
 
 for rate, num_prompts in LEVELS:
     print(f"=== rate {rate} req/s ===", flush=True)
@@ -33,7 +33,7 @@ for rate, num_prompts in LEVELS:
         "--dataset-name", "random",
         "--random-input-len", "600",
         "--random-output-len", "150",
-        "--num-prompts", str(num_prompts),
+        "--num-prompts", num_prompts,
         "--request-rate", rate,
         "--temperature", "0",
         "--percentile-metrics", "ttft,tpot,itl,e2el",

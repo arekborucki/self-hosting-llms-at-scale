@@ -12,4 +12,4 @@ Code, labs, and datasets for the Manning book "Self-Hosting LLMs at Scale: Deplo
 | [chapter-08/](chapter-08/) | Scaling: multi-GPU layouts, a round-robin router, disaggregated prefill and decode |
 | [chapter-09/](chapter-09/) | Running vLLM on Kubernetes: Deployment, Service, llm-d router, metrics, KEDA, LeaderWorkerSet, blue-green upgrade |
 | [chapter-10/](chapter-10/) | Building the gateway: agentgateway in Gateway Mode, API keys, flow control, weighted rollouts, prefill and decode over TCP, cancellation |
-| [skills/](skills/) | AI skills for chapters 1-9: procedures from the book packaged for AI assistants |
+| [skills/](skills/) | AI skills for chapters 1-10: procedures from the book packaged for AI assistants |

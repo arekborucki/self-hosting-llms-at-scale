@@ -13,5 +13,6 @@ Each folder is a skill: a set of instructions an AI assistant can load to apply 
 | `quantization-decision` | 7 | Decide whether and how to quantize a model, check its quality and capacity, and record the choice |
 | `multi-gpu-layout` | 8 | Choose and test replicas, tensor or pipeline parallelism, multi-node, or disaggregated prefill and decode |
 | `kubernetes-deployment` | 9 | Deploy, route, observe, scale, and upgrade a vLLM model server on Kubernetes |
+| `llm-gateway` | 10 | Put a Gateway in front of the router: callers, limits, flow control, weighted rollouts, timeouts, and data protection |
 
 To use a skill, add its folder to your assistant's skills (for example, upload it in Claude's settings or place it in your project's skills directory).

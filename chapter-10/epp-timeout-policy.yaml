@@ -1,0 +1,13 @@
+apiVersion: agentgateway.dev/v1alpha1
+kind: AgentgatewayPolicy
+metadata:
+  name: epp-timeout
+  namespace: meridian
+spec:
+  targetRefs:
+    - group: ""
+      kind: Service
+      name: meridian-gw-epp
+  backend:
+    http:
+      requestTimeout: 70s

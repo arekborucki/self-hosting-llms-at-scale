@@ -1,0 +1,38 @@
+apiVersion: agentgateway.dev/v1alpha1
+kind: AgentgatewayPolicy
+metadata:
+  name: meridian-auth
+  namespace: meridian
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: meridian-gw
+  traffic:
+    apiKeyAuthentication:
+      mode: Strict
+      secretRef:
+        name: meridian-api-keys
+    rateLimit:
+      local:
+        - requests: 1000
+          unit: Minutes
+          burst: 0
+          key: apiKey.group
+    transformation:
+      request:
+        set:
+          - name: x-llm-d-inference-fairness-id
+            value: apiKey.group
+          - name: x-llm-d-inference-objective
+            value: 'apiKey.group == "batch" ? "batch" : "interactive"'
+        remove:
+          - x-llm-d-model-name-rewrite
+          - x-llm-d-slo-ttft-ms
+          - x-llm-d-slo-tpot-ms
+          - x-gateway-inference-fairness-id
+          - x-gateway-inference-objective
+          - x-gateway-model-name-rewrite
+          - x-slo-ttft-ms
+          - x-slo-tpot-ms
+          - x-gateway-destination-endpoint

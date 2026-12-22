@@ -1,0 +1,5 @@
+# Secrets written by chapter-10/make-keys.sh
+keys.env
+api-keys-secret.yaml
+# Lab output
+results-*/

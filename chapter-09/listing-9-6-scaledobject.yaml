@@ -1,0 +1,21 @@
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: qwen3-8b-awq
+  namespace: meridian
+spec:
+  scaleTargetRef:
+    name: qwen3-8b-awq
+  minReplicaCount: 1
+  maxReplicaCount: 2
+  advanced:
+    horizontalPodAutoscalerConfig:
+      behavior:
+        scaleDown:
+          stabilizationWindowSeconds: 600
+  triggers:
+  - type: prometheus
+    metadata:
+      serverAddress: http://prom-kube-prometheus-stack-prometheus.monitoring.svc:9090
+      query: sum(vllm:num_requests_running{namespace="meridian"})
+      threshold: "10"

@@ -1,0 +1,85 @@
+apiVersion: leaderworkerset.x-k8s.io/v1
+kind: LeaderWorkerSet
+metadata:
+  name: qwen3-8b-pp
+  namespace: meridian
+spec:
+  replicas: 1
+  leaderWorkerTemplate:
+    size: 2
+    restartPolicy: RecreateGroupOnPodRestart
+    leaderTemplate:
+      spec:
+        containers:
+        - name: vllm
+          image: vllm/vllm-openai:v0.24.0
+          args: ["Qwen/Qwen3-8B", "--dtype", "half",
+                 "--max-model-len", "8192",
+                 "--gpu-memory-utilization", "0.80",
+                 "--pipeline-parallel-size", "2",
+                 "--nnodes", "2", "--node-rank", "0",
+                 "--master-addr", "$(LWS_LEADER_ADDRESS)"]
+          env:
+          - name: NCCL_DEBUG
+            value: INFO
+          ports:
+          - name: http
+            containerPort: 8000
+          resources:
+            limits:
+              nvidia.com/gpu: 1
+            requests:
+              cpu: "4"
+              memory: 16Gi
+          volumeMounts:
+          - name: model-cache
+            mountPath: /root/.cache
+          - name: shm
+            mountPath: /dev/shm
+          startupProbe:
+            httpGet: {path: /health, port: 8000}
+            periodSeconds: 10
+            failureThreshold: 60
+          readinessProbe:
+            httpGet: {path: /health, port: 8000}
+            periodSeconds: 5
+        volumes:
+        - name: model-cache
+          emptyDir: {}
+        - name: shm
+          emptyDir:
+            medium: Memory
+            sizeLimit: 2Gi
+    workerTemplate:
+      spec:
+        containers:
+        - name: vllm
+          image: vllm/vllm-openai:v0.24.0
+          args: ["Qwen/Qwen3-8B", "--dtype", "half",
+                 "--max-model-len", "8192",
+                 "--gpu-memory-utilization", "0.80",
+                 "--pipeline-parallel-size", "2",
+                 "--nnodes", "2", "--node-rank", "1",
+                 "--master-addr", "$(LWS_LEADER_ADDRESS)",
+                 "--headless"]
+          env:
+          - name: NCCL_DEBUG
+            value: INFO
+          resources:
+            limits:
+              nvidia.com/gpu: 1
+            requests:
+              cpu: "4"
+              memory: 16Gi
+          volumeMounts:
+          - name: model-cache
+            mountPath: /root/.cache
+          - name: shm
+            mountPath: /dev/shm
+        volumes:
+        - name: model-cache
+          emptyDir: {}
+        - name: shm
+          emptyDir:
+            medium: Memory
+            sizeLimit: 2Gi

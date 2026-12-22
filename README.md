@@ -9,4 +9,7 @@ Code, labs, and datasets for the Manning book "Self-Hosting LLMs at Scale: Deplo
 | [chapter-05/](chapter-05/) | Inside the inference engine: mini-labs for TTFT, continuous batching, prefix caching |
 | [chapter-06/](chapter-06/) | Benchmarking and tuning: load sweeps, goodput, tuning, long-context labs |
 | [chapter-07/](chapter-07/) | Quantizing large models: lab harness, all configurations from tables 7.2 and 7.4, FP8 KV cache check |
-| [skills/](skills/) | AI skills for chapters 1-6: procedures from the book packaged for AI assistants |
+| [chapter-08/](chapter-08/) | Scaling: multi-GPU layouts, a round-robin router, disaggregated prefill and decode |
+| [chapter-09/](chapter-09/) | Running vLLM on Kubernetes: Deployment, Service, llm-d router, metrics, KEDA, LeaderWorkerSet, blue-green upgrade |
+| [chapter-10/](chapter-10/) | Building the gateway: agentgateway in Gateway Mode, API keys, flow control, weighted rollouts, prefill and decode over TCP, cancellation |
+| [skills/](skills/) | AI skills for chapters 1-9: procedures from the book packaged for AI assistants |

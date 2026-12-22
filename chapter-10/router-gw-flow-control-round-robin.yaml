@@ -1,0 +1,67 @@
+router:
+  epp:
+    flags:
+      v: 2
+    pluginsConfigFile: fc-plugins.yaml
+    pluginsCustomConfig:
+      fc-plugins.yaml: |
+        apiVersion: llm-d.ai/v1
+        kind: EndpointPickerConfig
+        featureGates:
+        - flowControl
+        plugins:
+        - type: approx-prefix-cache-producer
+        - type: inflight-load-producer
+        - type: prefix-cache-affinity-filter
+        - type: token-load-scorer
+        - type: concurrency-detector
+          parameters:
+            maxConcurrency: 12
+            concurrencyMode: requests
+            headroom: 0.0
+        - type: global-strict-fairness-policy
+        - type: round-robin-fairness-policy
+        - type: program-aware-fairness
+          parameters:
+            strategy: las
+        - type: fcfs-ordering-policy
+        schedulingProfiles:
+        - name: default
+          plugins:
+          - pluginRef: prefix-cache-affinity-filter
+          - pluginRef: token-load-scorer
+        flowControl:
+          maxRequests: "1k"
+          defaultRequestTTL: "60s"
+          saturationDetector:
+            pluginRef: concurrency-detector
+          priorityBands:
+          - priority: 100
+            maxRequests: "500"
+            fairnessPolicyRef: round-robin-fairness-policy
+            orderingPolicyRef: fcfs-ordering-policy
+          - priority: 0
+            maxRequests: "200"
+            fairnessPolicyRef: round-robin-fairness-policy
+            orderingPolicyRef: fcfs-ordering-policy
+          - priority: -10
+            maxRequests: "200"
+            fairnessPolicyRef: round-robin-fairness-policy
+            orderingPolicyRef: fcfs-ordering-policy
+    replicas: 1
+    resources:
+      limits:
+        memory: 16Gi
+      requests:
+        cpu: 500m
+        memory: 1Gi
+  inferencePool:
+    failureMode: FailOpen
+  modelServers:
+    matchLabels:
+      llm-d.ai/guide: optimized-baseline
+    protocol: http
+provider:
+  name: none
+httpRoute:
+  create: false

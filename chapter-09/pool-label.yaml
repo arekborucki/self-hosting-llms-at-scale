@@ -1,0 +1,5 @@
+spec:
+  template:
+    metadata:
+      labels:
+        llm-d.ai/guide: optimized-baseline

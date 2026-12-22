@@ -1,0 +1,29 @@
+apiVersion: llm-d.ai/v1
+kind: InferenceObjective
+metadata:
+  name: interactive
+  namespace: meridian
+spec:
+  priority: 100
+  poolRefs:
+    - name: meridian-gw
+---
+apiVersion: llm-d.ai/v1
+kind: InferenceObjective
+metadata:
+  name: review
+  namespace: meridian
+spec:
+  priority: 0
+  poolRefs:
+    - name: meridian-gw
+---
+apiVersion: llm-d.ai/v1
+kind: InferenceObjective
+metadata:
+  name: batch
+  namespace: meridian
+spec:
+  priority: -10
+  poolRefs:
+    - name: meridian-gw
